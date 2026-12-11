@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="StayEase hotel administration">
+<title>Dashboard | StayEase</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head><body class="app-body">
+<div class="app-layout">
+<aside class="sidebar" id="sidebar">
+  <a class="sidebar-brand" href="dashboard.html"><span class="brand-mark"><i class="bi bi-buildings"></i></span><span>STAYEASE<small>HOTEL ADMIN</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <nav class="side-nav"><a class="nav-item-link active" href="dashboard.html"><i class="bi bi-grid-1x2"></i><span>Overview</span></a><a class="nav-item-link" href="reservations.html"><i class="bi bi-calendar-check"></i><span>Reservations</span></a><a class="nav-item-link" href="calendar.html"><i class="bi bi-calendar3"></i><span>Availability Calendar</span></a><a class="nav-item-link" href="rooms.html"><i class="bi bi-door-open"></i><span>Rooms</span></a><a class="nav-item-link" href="guests.html"><i class="bi bi-people"></i><span>Guests</span></a><a class="nav-item-link" href="payments.html"><i class="bi bi-credit-card"></i><span>Payments</span></a><a class="nav-item-link" href="housekeeping.html"><i class="bi bi-clipboard2-check"></i><span>Housekeeping</span></a></nav>
+  <div class="sidebar-bottom"><div class="support-card"><i class="bi bi-headset"></i><b>Need assistance?</b><span>Contact system support · Email</span></div>
+    <a class="nav-item-link logout-link" href="index.html"><i class="bi bi-box-arrow-left"></i><span>Sign out</span></a>
+  </div>
+</aside>
+<div class="main-area">
+<header class="topbar">
+  <button class="mobile-menu" id="menuToggle" aria-label="Open menu"><i class="bi bi-list"></i></button>
+  <div class="topbar-title"><span class="eyebrow">STAYEASE / ADMIN</span><strong>Dashboard</strong></div>
+  <div class="topbar-right"><span class="date-label" id="todayDate"></span><div class="admin-avatar">AD</div><div class="admin-meta"><b>Admin Desk</b><small>Administrator</small></div></div>
+</header>
+<main class="page-content">
+<div class="welcome-row"><div><span class="eyebrow">TUESDAY, HOTEL OPERATIONS</span><h1>Good morning, Admin</h1><p class="muted">Here is what's happening at your property today.</p></div><div class="d-flex gap-2 flex-wrap"><a class="btn btn-outline-dark" href="calendar.html"><i class="bi bi-calendar3 me-2"></i>Availability</a><a class="btn btn-dark-green" href="reservations.html"><i class="bi bi-plus-lg me-2"></i>New reservation</a></div></div>
+<div class="stats-grid">
+  <article class="stat-card"><div class="stat-top"><span>Occupancy rate</span><span class="stat-icon sage"><i class="bi bi-pie-chart"></i></span></div><div class="stat-value" id="dashOccupancyRate">0%</div><div class="stat-foot"><span>Based on today's room status</span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Total reservations</span><span class="stat-icon sand"><i class="bi bi-calendar2-check"></i></span></div><div class="stat-value" id="statReservations">0</div><div class="stat-foot"><span>All reservation records</span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Available rooms</span><span class="stat-icon blue"><i class="bi bi-door-open"></i></span></div><div class="stat-value" id="dashAvailableValue">0 <small>/ 0</small></div><div class="stat-foot"><span>Ready for check-in</span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Revenue this month</span><span class="stat-icon rose"><i class="bi bi-wallet2"></i></span></div><div class="stat-value" id="dashRevenueValue">RM0</div><div class="stat-foot"><span>Estimated revenue based on occupancy</span></div></article>
+</div>
+<div class="dashboard-grid">
+  <section class="panel chart-panel"><div class="panel-heading"><div><h2>Revenue overview</h2><p>Estimated room revenue · 2026</p></div><span class="select-chip">Calendar year 2026</span></div><div class="chart-wrap"><canvas id="revenueChart" aria-label="Monthly revenue chart"></canvas></div></section>
+  <section class="panel occupancy-panel"><div class="panel-heading"><div><h2>Room status</h2><p>Current room distribution</p></div><a href="rooms.html" class="text-link">View rooms</a></div><div class="room-status-content"><div class="donut-wrap"><canvas id="roomChart" aria-label="Room status chart"></canvas><div class="donut-center"><b id="dashTotalRooms">120</b><span>Total rooms</span></div></div><div class="legend-list"><span><i class="dot dot-green"></i>Occupied <b id="dashOccupied">78</b></span><span><i class="dot dot-gold"></i>Available <b id="dashAvailable">32</b></span><span><i class="dot dot-grey"></i>Maintenance <b id="dashMaintenance">10</b></span><span><i class="dot dot-cleaning"></i>Cleaning <b id="dashCleaning">0</b></span></div></div></section>
+</div>
+<section class="panel mt-4"><div class="panel-heading"><div><h2>Recent reservations</h2><p>Latest booking activity across the property</p></div><a class="text-link" href="reservations.html">View all reservations <i class="bi bi-arrow-right"></i></a></div>
+<div class="table-responsive"><table class="table data-table"><thead><tr><th>BOOKING ID</th><th>GUEST</th><th>ROOM</th><th>CHECK-IN</th><th>CHECK-OUT</th><th>STATUS</th></tr></thead><tbody class="dashboard-recent" id="dashboardRecentRows"></tbody></table></div></section>
+</main>
+<footer class="app-footer"><span>© 2026 StayEase Hotel Management</span><span>Designed for better hospitality.</span></footer>
+</div></div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body></html>
